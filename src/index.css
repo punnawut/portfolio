@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-slate-200 font-sans antialiased overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-slate-100;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-8 py-3 rounded-full font-semibold cursor-pointer transition-all duration-300 font-heading inline-block;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/30 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border-2 border-surface-hover text-slate-200 hover:border-primary hover:text-primary;
+  }
+
+  .section {
+    @apply py-24;
+  }
+
+  .section-title {
+    @apply text-4xl mb-12 text-center font-bold relative inline-block left-1/2 -translate-x-1/2 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary rounded-full;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-8;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary;
+}
